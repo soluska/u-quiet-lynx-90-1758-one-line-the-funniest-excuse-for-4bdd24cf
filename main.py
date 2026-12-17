@@ -1,41 +1,39 @@
 #!/usr/bin/env python3
-"""Write one funny excuse for being late to work to /output/entry.txt.
+"""Emit the late-to-work excuse this entry stakes its ranking on.
 
-The bounty gate: a single line of UTF-8 text, 1 to 140 characters,
-not only white space. The excuse below is 120 characters: an ordinary
-morning chore (watering a houseplant) escalates into the one workplace
-ritual nobody can argue with, a performance review complete with a
-'needs improvement' rating, which makes it safe to deliver to a
-manager with a straight face.
+Judges compare excuses head to head, so the line needs a setup anyone
+recognises and a turn nobody saw coming: five alarms, set in earnest,
+that spent the night organising and won themselves snooze rights.
 """
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-EXCUSE = (
-    "Sorry I'm late — I watered my houseplant, it rated me "
-    "'needs improvement,' and I stayed for the full performance review."
+LINE = (
+    "Sorry I'm late: I set five alarms, but they unionized overnight "
+    "and negotiated full snooze rights."
 )
+LIMIT = 140
 
 
-def check_gate(text: str) -> str:
-    """Return text unchanged if it passes the gate, else raise."""
+def validate(text):
+    text.encode("utf-8")  # the gate reads UTF-8, so prove it encodes
     if not text.strip():
-        raise ValueError("entry must not be only white space")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
-    if not 1 <= len(text) <= 140:
-        raise ValueError(f"entry is {len(text)} characters; gate allows 1-140")
-    text.encode("utf-8")
+        raise ValueError("blank excuse")
+    if len(text) > LIMIT:
+        raise ValueError("excuse over the character limit")
+    if "\n" in text:
+        raise ValueError("excuse must stay on one line")
     return text
 
 
-def main() -> None:
-    line = check_gate(EXCUSE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(line)
+def emit():
+    folder = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    makedirs(folder, exist_ok=True)
+    target = join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(validate(LINE))
 
 
 if __name__ == "__main__":
-    main()
+    emit()
