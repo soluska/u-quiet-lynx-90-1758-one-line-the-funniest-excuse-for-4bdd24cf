@@ -4,7 +4,8 @@
 The bounty gate: UTF-8 text of 1 to 140 characters, not only white space.
 The line below is 98 characters: a familiar setup (five alarms set with
 good intentions) and a fresh punchline (the alarms organised overnight
-and bargained for snooze rights), harmless enough to say to a manager.
+and bargained collectively for snooze rights), harmless enough to say
+to a manager with a straight face.
 """
 
 import os
