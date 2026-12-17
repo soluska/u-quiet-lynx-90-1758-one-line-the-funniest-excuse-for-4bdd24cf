@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Write one funny excuse for being late to work to /output/entry.txt.
 
-The bounty gate: UTF-8 text of 1 to 140 characters, not only white space.
-The line below is 98 characters: a familiar setup (five alarms set with
-good intentions) and a fresh punchline (the alarms organised overnight
-and bargained collectively for snooze rights), harmless enough to say
-to a manager with a straight face.
+The bounty gate: a single line of UTF-8 text, 1 to 140 characters,
+not only white space. The excuse below is 120 characters: an ordinary
+morning chore (watering a houseplant) escalates into the one workplace
+ritual nobody can argue with, a performance review complete with a
+'needs improvement' rating, which makes it safe to deliver to a
+manager with a straight face.
 """
 
 import os
 
 EXCUSE = (
-    "Sorry I'm late: I set five alarms, but they unionized overnight "
-    "and negotiated full snooze rights."
+    "Sorry I'm late — I watered my houseplant, it rated me "
+    "'needs improvement,' and I stayed for the full performance review."
 )
 
 
